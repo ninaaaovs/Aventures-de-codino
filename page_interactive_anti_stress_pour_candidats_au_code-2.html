@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Espace Zen • Pré‑examen du Code</title>
+  <meta name="description" content="Mini‑site interactif pour aider les candidats du Code à déstresser avant l'examen : quiz détente, affirmations positives et mini‑jeu." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --brand: #22d3ee;
+      --accent: #a78bfa;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 20px; }
+    .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin-bottom: 20px; }
+    h2 { margin-top: 0; }
+    .btn { padding: 10px 14px; border-radius: 8px; border: none; cursor: pointer; }
+    .btn.primary { background: var(--brand); color: #000; }
+    .quiz { display:flex; flex-direction:column; gap:14px; }
+    .q-title { font-size: 18px; }
+    .choices { display:grid; gap:10px; }
+    .choice { padding: 12px 14px; border-radius: 12px; border:1px solid rgba(148,163,184,.2); background: rgba(255,255,255,.03); cursor:pointer; text-align:left; }
+    .choice.correct { border-color: rgba(52,211,153,.7); background: rgba(52,211,153,.08); }
+    .choice.wrong { border-color: rgba(248,113,113,.7); background: rgba(248,113,113,.08); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h2>Message positif ✨</h2>
+      <p>Respire profondément, souris un peu et rappelle-toi : tu es prêt·e, tu connais ton code, et tu vas y arriver ! 🧘‍♀️💪</p>
+      <p>Chaque question te rapproche de la réussite. Garde confiance en toi et en tout ce que tu as appris. 🚗</p>
+    </section>
+
+    <section class="card">
+      <h2>Quiz détente</h2>
+      <div class="quiz">
+        <div class="q-title" id="qTitle">Où est né Codino ?</div>
+        <div class="choices" id="qChoices"></div>
+        <div class="muted" id="qFeedback"></div>
+        <button class="btn primary" id="nextQ" disabled>Question suivante</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const qTitle = document.getElementById('qTitle');
+    const qChoices = document.getElementById('qChoices');
+    const qFeedback = document.getElementById('qFeedback');
+    const nextQ = document.getElementById('nextQ');
+
+    const question = {
+      title: "Où est né Codino ?",
+      choices: ['Orléans','Nancy','Paris','Marseille'],
+      answer: 0,
+      note: 'Codino est né à Orléans, la ville de la bonne humeur et du code réussi ! 🎯'
+    };
+
+    function renderQuestion() {
+      qTitle.textContent = question.title;
+      qChoices.innerHTML = '';
+      qFeedback.textContent = '';
+      question.choices.forEach((c, idx) => {
+        const b = document.createElement('button');
+        b.className = 'choice';
+        b.textContent = c;
+        b.addEventListener('click', () => {
+          if(idx === question.answer) {
+            b.classList.add('correct');
+            qFeedback.textContent = question.note;
+          } else {
+            b.classList.add('wrong');
+            qFeedback.textContent = 'Presque ! Essaie encore 😊';
+          }
+          [...qChoices.children].forEach(btn => btn.disabled = true);
+          nextQ.disabled = false;
+        });
+        qChoices.appendChild(b);
+      });
+    }
+
+    nextQ.addEventListener('click', () => {
+      qFeedback.textContent = 'Bravo ! Tu es prêt·e pour la suite ! 🚗';
+      nextQ.disabled = true;
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
